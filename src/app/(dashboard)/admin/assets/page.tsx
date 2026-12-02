@@ -26,7 +26,7 @@ export default function AdminAssetsPage() {
 
   const { data: employeesPage } = useQuery({
     queryKey: ['admin-employees-brief'],
-    queryFn: () => hrService.getEmployees({ page: 1, size: 100 }),
+    queryFn: () => hrService.getEmployees({ page: 1, size: 1000 }),
   });
 
   const createAsset = useMutation({
@@ -183,6 +183,13 @@ export default function AdminAssetsPage() {
                             className="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] text-xs"
                           >
                             <option value="">Unassigned (Pool)</option>
+                            {a.assigned_to_employee_id &&
+                              !(employeesPage?.items || []).some((emp) => emp.id === a.assigned_to_employee_id) && (
+                                <option value={a.assigned_to_employee_id}>
+                                  {a.assigned_employee_name || `Employee #${a.assigned_to_employee_id}`}
+                                  {a.assigned_employee_code ? ` (${a.assigned_employee_code})` : ''}
+                                </option>
+                              )}
                             {(employeesPage?.items || []).map((emp) => (
                               <option key={emp.id} value={emp.id}>
                                 {emp.full_name} ({emp.employee_code})

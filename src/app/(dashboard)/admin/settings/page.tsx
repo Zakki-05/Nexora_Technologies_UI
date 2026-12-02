@@ -6,9 +6,11 @@ import toast from 'react-hot-toast';
 import { DashboardShell } from '@/components/layout/DashboardShell';
 import { PageHeader, PanelSpinner, StatusBadge } from '@/components/shared/UiPrimitives';
 import { authService } from '@/services/authService';
+import { useAuth } from '@/providers/AuthProvider';
 import { Search, X } from 'lucide-react';
 
 export default function AdminSettingsPage() {
+  const { isAdmin } = useAuth();
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const queryClient = useQueryClient();
@@ -16,6 +18,7 @@ export default function AdminSettingsPage() {
   const { data, isLoading } = useQuery({
     queryKey: ['admin-users', page, search],
     queryFn: () => authService.getUsers({ page, size: 20, search: search || undefined }),
+    enabled: isAdmin,
   });
 
   const toggleStatusMutation = useMutation({

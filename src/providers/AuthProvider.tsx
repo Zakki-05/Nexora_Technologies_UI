@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 import { authService } from '@/services/authService';
 import type { User } from '@/types/hr';
@@ -26,6 +27,7 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const queryClient = useQueryClient();
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -73,6 +75,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setToken(data.access_token);
 
       const profile = data.user || (await authService.getProfile());
+      queryClient.clear();
       setUser(profile);
       window.localStorage.setItem('user', JSON.stringify(profile));
 
@@ -85,7 +88,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       toast.error(msg);
       throw error;
     }
-  }, []);
+  }, [queryClient]);
 
   const logout = useCallback(async () => {
     try {
@@ -96,11 +99,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       window.localStorage.removeItem('token');
       window.localStorage.removeItem('refreshToken');
       window.localStorage.removeItem('user');
+      queryClient.clear();
       setToken(null);
       setUser(null);
       toast.success('Logged out successfully');
     }
-  }, []);
+  }, [queryClient]);
 
   const refreshProfile = useCallback(async (): Promise<User | undefined> => {
     try {

@@ -5,11 +5,14 @@ import { useQuery } from '@tanstack/react-query';
 import { DashboardShell } from '@/components/layout/DashboardShell';
 import { PageHeader, PanelSpinner, formatDateStr } from '@/components/shared/UiPrimitives';
 import { hrService } from '@/services/hrService';
+import { useAuth } from '@/providers/AuthProvider';
 
 export default function AdminAuditLogsPage() {
+  const { isAdmin } = useAuth();
   const { data, isLoading } = useQuery({
     queryKey: ['audit-logs'],
     queryFn: () => hrService.getAuditLogs({ page: 1, size: 50 }),
+    enabled: isAdmin,
   });
 
   return (
