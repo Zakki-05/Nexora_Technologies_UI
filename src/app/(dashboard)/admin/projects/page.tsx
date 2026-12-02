@@ -29,7 +29,7 @@ export default function AdminProjectsPage() {
 
   const { data: employeesPage } = useQuery({
     queryKey: ['admin-employees-brief'],
-    queryFn: () => hrService.getEmployees({ page: 1, size: 100 }),
+    queryFn: () => hrService.getEmployees({ page: 1, size: 1000 }),
   });
 
   const activeProjectId = selectedProjectId ?? projects[0]?.id ?? null;

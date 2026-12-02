@@ -65,6 +65,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     void initializeAuth();
   }, []);
 
+  useEffect(() => {
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key !== 'token' && e.key !== 'user') return;
+      const nextToken = window.localStorage.getItem('token');
+      const nextUserRaw = window.localStorage.getItem('user');
+      queryClient.clear();
+      setToken(nextToken);
+      if (nextUserRaw) {
+        try {
+          setUser(JSON.parse(nextUserRaw) as User);
+        } catch {
+          setUser(null);
+        }
+      } else {
+        setUser(null);
+      }
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, [queryClient]);
+
   const login = useCallback(async (email: string, password: string): Promise<User> => {
     try {
       const data = await authService.login(email, password);

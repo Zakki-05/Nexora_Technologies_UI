@@ -182,7 +182,7 @@ export const hrService = {
     return res.data;
   },
   reviewLeave: async (id: number, status: 'APPROVED' | 'REJECTED', rejectionReason?: string): Promise<LeaveRecord> => {
-    const res = await apiClient.patch<LeaveRecord>(`/leaves/${id}/status`, {
+    const res = await apiClient.patch<LeaveRecord>(`/leaves/${id}/review`, {
       status,
       rejection_reason: rejectionReason,
     });

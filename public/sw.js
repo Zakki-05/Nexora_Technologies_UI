@@ -1,13 +1,8 @@
-const CACHE_NAME = 'nexora-workforce-v2';
+const CACHE_NAME = 'nexora-workforce-v3';
 const STATIC_ASSETS = [
   '/',
-  '/index.html',
   '/offline.html',
-  '/manifest.json',
   '/favicon.svg',
-  '/favicon-32x32.png',
-  '/favicon-512x512.png',
-  '/apple-touch-icon.png',
   '/nexora-official-logo.png'
 ];
 
@@ -15,7 +10,7 @@ const STATIC_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
+      return Promise.allSettled(STATIC_ASSETS.map((asset) => cache.add(asset)));
     }).then(() => self.skipWaiting())
   );
 });
@@ -32,11 +27,23 @@ self.addEventListener('activate', (event) => {
 });
 
 // Fetch: Strategy
-// 1. Strictly bypass cache for API calls, auth, documents, and dynamic database endpoints
-// 2. Cache-first with stale-while-revalidate for immutable static assets (scripts, styles, images)
-// 3. Fallback to offline.html for HTML navigation failures
+// 1. Strictly bypass cache for non-GET, non-http(s), cross-origin API calls, and dynamic endpoints
+// 2. Network-first for navigation with safe offline fallback
+// 3. Stale-while-revalidate for same-origin static assets
 self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET') return;
+
+  let url;
+  try {
+    url = new URL(event.request.url);
+  } catch {
+    return;
+  }
+
+  // Ignore chrome-extension://, data:, blob:, and all cross-origin requests (e.g. Render API)
+  if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.origin !== self.location.origin) {
+    return;
+  }
 
   // Strictly NETWORK-ONLY for all dynamic API calls, authentication, and corporate employee data
   if (
@@ -47,37 +54,43 @@ self.addEventListener('fetch', (event) => {
     url.pathname.startsWith('/leaves') ||
     url.pathname.startsWith('/salaries') ||
     url.pathname.startsWith('/expenses') ||
+    url.pathname.startsWith('/projects') ||
+    url.pathname.startsWith('/assets') ||
+    url.pathname.startsWith('/onboarding') ||
+    url.pathname.startsWith('/timesheets') ||
     url.pathname.startsWith('/documents') ||
     url.pathname.startsWith('/notifications') ||
     url.pathname.startsWith('/dashboard') ||
-    url.pathname.startsWith('/api') ||
-    event.request.method !== 'GET'
+    url.pathname.startsWith('/api')
   ) {
     return;
   }
 
-  // Navigation requests: Network first, fallback to offline.html
+  // Navigation requests: Network first, fallback to offline.html or 503 Response
   if (event.request.mode === 'navigate') {
     event.respondWith(
-      fetch(event.request).catch(() => {
-        return caches.match('/offline.html');
+      fetch(event.request).catch(async () => {
+        const offline = await caches.match('/offline.html');
+        return offline || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain' } });
       })
     );
     return;
   }
 
-  // Static Assets: Stale-While-Revalidate
+  // Static Assets: Stale-While-Revalidate (never resolve with undefined)
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
-      const fetchPromise = fetch(event.request).then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
-          const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
-        }
-        return networkResponse;
-      }).catch(() => cachedResponse);
+      const fetchPromise = fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
+            const responseToCache = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, responseToCache);
+            });
+          }
+          return networkResponse;
+        })
+        .catch(() => cachedResponse || Response.error());
 
       return cachedResponse || fetchPromise;
     })

@@ -24,7 +24,7 @@ export default function AdminOnboardingPage() {
 
   const { data: employeesPage } = useQuery({
     queryKey: ['admin-employees-brief'],
-    queryFn: () => hrService.getEmployees({ page: 1, size: 100 }),
+    queryFn: () => hrService.getEmployees({ page: 1, size: 1000 }),
   });
 
   const createItem = useMutation({
