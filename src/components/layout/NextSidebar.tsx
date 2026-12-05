@@ -152,6 +152,7 @@ export function NextSidebar({ isOpen, onClose }: NextSidebarProps) {
         } bg-[var(--surface)] border-r border-[var(--border)] flex flex-col transition-all duration-300 ease-in-out md:translate-x-0 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
+        style={{ boxShadow: 'var(--neu-shadow-out)' }}
       >
         <div className="h-16 px-4 border-b border-[var(--border)] flex items-center justify-between">
           <div className="flex items-center overflow-hidden">

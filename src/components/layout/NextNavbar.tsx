@@ -38,7 +38,10 @@ export function NextNavbar({ onToggleSidebar, onOpenCommandPalette }: NextNavbar
   ];
 
   return (
-    <header className="sticky top-0 z-30 bg-[var(--surface)]/85 backdrop-blur-md border-b border-[var(--border)] transition-colors safe-top">
+    <header
+      className="sticky top-0 z-30 bg-[var(--surface)]/95 backdrop-blur-md border-b border-[var(--border)] transition-colors safe-top"
+      style={{ boxShadow: 'var(--neu-shadow-sm)' }}
+    >
       <div className="flex items-center justify-between px-4 sm:px-6 py-3 gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <button

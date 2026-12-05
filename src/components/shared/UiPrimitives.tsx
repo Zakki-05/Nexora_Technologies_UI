@@ -53,13 +53,16 @@ export function StatCard({
   } as const;
 
   return (
-    <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm hover:shadow-md transition-shadow flex items-start justify-between">
+    <div className="neu-card p-5 rounded-2xl transition-all duration-200 hover:-translate-y-0.5 flex items-start justify-between">
       <div>
         <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">{title}</p>
         <p className="font-mono text-2xl font-extrabold tabular-nums text-[var(--text-primary)] mt-1.5">{value}</p>
         {subtitle && <p className="text-xs text-[var(--text-secondary)] mt-1">{subtitle}</p>}
       </div>
-      <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${colorMap[accent]}`}>
+      <div
+        className={`w-11 h-11 rounded-xl flex items-center justify-center ${colorMap[accent]}`}
+        style={{ boxShadow: 'var(--neu-shadow-in-sm)' }}
+      >
         <Icon className="w-5 h-5" />
       </div>
     </div>
@@ -76,7 +79,10 @@ export function StatusBadge({ status }: { status: string }) {
       : 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30';
 
   return (
-    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${styles}`}>
+    <span
+      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${styles}`}
+      style={{ boxShadow: 'var(--neu-shadow-in-sm)' }}
+    >
       {s}
     </span>
   );
@@ -85,7 +91,9 @@ export function StatusBadge({ status }: { status: string }) {
 export function PanelSpinner() {
   return (
     <div className="py-16 flex items-center justify-center">
-      <div className="w-8 h-8 rounded-full border-4 border-[#2563EB]/20 border-t-[#2563EB] animate-spin" />
+      <div className="neu-pill p-3 rounded-full">
+        <div className="w-7 h-7 rounded-full border-4 border-[#2563EB]/20 border-t-[#2563EB] animate-spin" />
+      </div>
     </div>
   );
 }

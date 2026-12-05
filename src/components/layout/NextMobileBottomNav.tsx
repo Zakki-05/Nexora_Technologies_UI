@@ -39,7 +39,8 @@ export function NextMobileBottomNav({ onOpenSidebar }: { onOpenSidebar: () => vo
   return (
     <nav
       aria-label="Mobile Navigation"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-[#0B1426]/95 backdrop-blur-lg border-t border-slate-200/80 dark:border-slate-800/80 px-2 py-1 shadow-lg transition-colors safe-bottom"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-[var(--surface)]/95 backdrop-blur-lg border-t border-[var(--border)] px-2 py-1 transition-colors safe-bottom"
+      style={{ boxShadow: 'var(--neu-shadow-out)' }}
     >
       <div className="flex items-center justify-around">
         {navItems.map((item) => {

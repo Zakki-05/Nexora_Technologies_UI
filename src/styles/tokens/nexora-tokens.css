@@ -1,30 +1,36 @@
-/* Nexora Design System 3.0 — Core Design Tokens */
+/* Nexora Design System 3.0 — Neumorphism (Soft UI) Design Tokens */
 
 :root {
-  /* Light Theme Surface & Ink Tokens */
-  --background: #f8fafc;
-  --surface: #ffffff;
-  --surface-elevated: #f1f5f9;
+  /* Light Theme Neumorphic Soft Slate Palette */
+  --background: #e6ecf5;
+  --surface: #e6ecf5;
+  --surface-elevated: #eef3fa;
   --primary: #2563eb;
   --secondary: #7c3aed;
   --accent: #0891b2;
   --success: #059669;
   --warning: #d97706;
   --danger: #dc2626;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --border: #e2e8f0;
+  --text-primary: #1e293b;
+  --text-secondary: #52627a;
+  --border: rgb(255 255 255 / 0.55);
+
+  /* Neumorphic Dual-Shadow Tokens (Light) */
+  --neu-shadow-out: 8px 8px 18px #c3ccda, -8px -8px 18px #ffffff;
+  --neu-shadow-sm: 4px 4px 10px #c3ccda, -4px -4px 10px #ffffff;
+  --neu-shadow-in: inset 4px 4px 9px #c3ccda, inset -4px -4px 9px #ffffff;
+  --neu-shadow-in-sm: inset 2px 2px 5px #c3ccda, inset -2px -2px 5px #ffffff;
 
   /* Radius Tokens */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+  --radius-sm: 0.65rem;
+  --radius-md: 0.9rem;
+  --radius-lg: 1.2rem;
+  --radius-xl: 1.65rem;
 
-  /* Elevation & Shadow Tokens */
-  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05);
-  --shadow-md: 0 8px 24px -6px rgb(15 23 42 / 0.08);
-  --shadow-lg: 0 20px 45px -12px rgb(15 23 42 / 0.14);
+  /* Elevation & Shadow Tokens mapped to Neumorphism */
+  --shadow-sm: var(--neu-shadow-sm);
+  --shadow-md: var(--neu-shadow-out);
+  --shadow-lg: 12px 12px 26px #bcc6d6, -12px -12px 26px #ffffff;
 
   /* Motion Duration & Easing Tokens */
   --motion-fast: 120ms;
@@ -37,20 +43,27 @@
 }
 
 .dark {
-  --background: #05070d;
-  --surface: #0b1120;
-  --surface-elevated: #111827;
+  /* Dark Theme Neumorphic Deep Obsidian Palette */
+  --background: #141923;
+  --surface: #141923;
+  --surface-elevated: #1a2130;
   --primary: #3b82f6;
   --secondary: #8b5cf6;
   --accent: #22d3ee;
   --success: #10b981;
   --warning: #f59e0b;
   --danger: #ef4444;
-  --text-primary: #f8fafc;
+  --text-primary: #eef2f9;
   --text-secondary: #94a3b8;
-  --border: #1e293b;
+  --border: rgb(255 255 255 / 0.06);
 
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.35);
-  --shadow-md: 0 10px 30px -8px rgb(0 0 0 / 0.55);
-  --shadow-lg: 0 24px 60px -16px rgb(0 0 0 / 0.75);
+  /* Neumorphic Dual-Shadow Tokens (Dark) */
+  --neu-shadow-out: 8px 8px 18px #0a0d13, -8px -8px 18px #1e2636;
+  --neu-shadow-sm: 4px 4px 10px #0a0d13, -4px -4px 10px #1e2636;
+  --neu-shadow-in: inset 4px 4px 9px #0a0d13, inset -4px -4px 9px #1e2636;
+  --neu-shadow-in-sm: inset 2px 2px 5px #0a0d13, inset -2px -2px 5px #1e2636;
+
+  --shadow-sm: var(--neu-shadow-sm);
+  --shadow-md: var(--neu-shadow-out);
+  --shadow-lg: 12px 12px 28px #07090e, -12px -12px 28px #222b3d;
 }

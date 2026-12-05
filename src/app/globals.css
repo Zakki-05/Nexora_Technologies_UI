@@ -85,11 +85,76 @@
 .nexora-surface {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--neu-shadow-out);
 }
 
 .nexora-surface-elevated {
   background-color: var(--surface-elevated);
   border: 1px solid var(--border);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--neu-shadow-sm);
+}
+
+/* Global Neumorphism (Soft UI) System */
+.neu-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--neu-shadow-out);
+}
+
+.neu-inset {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--neu-shadow-in);
+}
+
+.neu-pill {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--neu-shadow-sm);
+}
+
+/* Apply soft neumorphic depth to cards, tables, and form controls across all pages */
+main div[class*="bg-[var(--surface)]"][class*="rounded-2xl"],
+main div[class*="bg-[var(--surface)]"][class*="rounded-3xl"],
+main form[class*="bg-[var(--surface)]"][class*="rounded-2xl"],
+main div[class*="bg-white"][class*="rounded-2xl"],
+main form[class*="bg-white"][class*="rounded-2xl"] {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--neu-shadow-out) !important;
+}
+
+main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+main select,
+main textarea,
+form input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+form select,
+form textarea {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--neu-shadow-in-sm) !important;
+  color: var(--text-primary) !important;
+}
+
+main input:not([type="checkbox"]):not([type="radio"]):focus,
+main select:focus,
+main textarea:focus,
+form input:not([type="checkbox"]):not([type="radio"]):focus,
+form select:focus,
+form textarea:focus {
+  box-shadow: var(--neu-shadow-in), 0 0 0 2px rgb(37 99 235 / 0.25) !important;
+}
+
+main button[class*="bg-gradient-to-r"],
+main button[class*="bg-[#2563EB]"],
+main button[class*="bg-emerald-600"],
+form button[class*="bg-gradient-to-r"] {
+  box-shadow: var(--neu-shadow-sm), 0 6px 16px -4px rgb(37 99 235 / 0.35);
+}
+
+main button[class*="bg-gradient-to-r"]:active,
+main button[class*="bg-[#2563EB]"]:active,
+form button[class*="bg-gradient-to-r"]:active {
+  transform: translateY(1px);
+  box-shadow: var(--neu-shadow-in-sm);
 }
